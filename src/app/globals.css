@@ -1,8 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --muted-strong: #475569;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(148, 163, 184, 0.35);
+  --page-bg: radial-gradient(circle at top left, rgba(250, 204, 21, 0.18), transparent 28%), radial-gradient(circle at top right, rgba(15, 23, 42, 0.08), transparent 28%), linear-gradient(180deg, #fffdf7 0%, #ffffff 38%, #f8fafc 100%);
+  --page-glow: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.05), transparent);
+  --card-bg-dark: #0f172a;
+  --card-border-dark: rgba(96, 165, 250, 0.14);
+  --foreground-dark: #e2e8f0;
+  --muted-dark: #94a3b8;
+  --contact-bg: linear-gradient(135deg, #0f172a 0%, #111827 45%, #1d4ed8 100%);
 }
 
 @theme inline {
@@ -14,13 +25,73 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #f8fafc;
+    --foreground: #0f172a;
   }
+}
+
+:root[data-theme="dark"] {
+  --background: #090612;
+  --foreground: #e2e8f0;
+  --muted: #a78bfa;
+  --muted-strong: #ddd6fe;
+  --card-bg: rgba(17, 10, 31, 0.8);
+  --card-border: rgba(168, 85, 247, 0.2);
+  --page-bg: radial-gradient(circle at top left, rgba(168, 85, 247, 0.22), transparent 28%), radial-gradient(circle at top right, rgba(236, 72, 153, 0.12), transparent 30%), linear-gradient(180deg, #090612 0%, #12091f 42%, #1a102b 100%);
+  --page-glow: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.1), transparent);
+  --card-bg-dark: #12091f;
+  --card-border-dark: rgba(168, 85, 247, 0.24);
+  --foreground-dark: #e2e8f0;
+  --muted-dark: #d8b4fe;
+  --contact-bg: linear-gradient(135deg, #090612 0%, #1a102b 45%, #6d28d9 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  margin: 0;
+}
+
+@keyframes teky-letter {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+
+  25% {
+    transform: translateY(-10px) scale(1.06);
+    filter: brightness(1.2);
+  }
+
+  50% {
+    transform: translateY(0) scale(1.02);
+    filter: brightness(1.1);
+  }
+
+  75% {
+    transform: translateY(6px) scale(0.98);
+    filter: brightness(1.05);
+  }
+}
+
+@keyframes teky-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.55), 0 0 22px rgba(168, 85, 247, 0.25);
+  }
+
+  50% {
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.9), 0 0 36px rgba(168, 85, 247, 0.5), 0 0 48px rgba(34, 197, 94, 0.2);
+  }
 }
